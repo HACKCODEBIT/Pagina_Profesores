@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - Profesor</title>
+  <link rel="stylesheet" href="profesor.css">
+</head>
+<body><header class="top">
+        <nav class="navbar">
+  <a href="login_seccion.html">Inicio</a> |
+  <a href="ranking.html">Ranking</a> |
+  <a href="profesor.html">Mi Perfil</a> |
+  <a href="index.html" onclick="logout()">Cerrar sesión</a>
+</nav>
+</header>
+  <div class="dashboard-container">
+    <!-- Información del profesor -->
+    <div class="professor-card">
+      <h2 id="profName">Profesor</h2>
+      <p id="profSubject">Asignatura</p>
+    </div>
+    <!-- Gráfico radar -->
+    <div class="chart-container">
+      <canvas id="radarChart"></canvas>
+    </div>
+    <!-- Comentarios -->
+    <div class="comments-section">
+      <h3>Comentarios de estudiantes</h3>
+      <ul id="comments">
+        <li>Anónimo: Muy buen profesor</li> <!-- comentario de ejemplo -->
+      </ul>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="profesor.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="style_login.css">
+ 
+  <title>Login - Califica Profesores</title>
+</head>
+
+<body>
+    <div class="login-container">
+    <div class="login-box">
+      <h2 class="titulo-login">Inicia sesión</h2>
+      <form id="loginForm">
+        <label>Código universitario</label>
+        <input type="text" name="code" required>
+        <label>Contraseña</label>
+        <input type="password" name="password" required>
+        <button type="submit">Iniciar sesión</button>
+        <p><a href="#">¿Olvidaste tu contraseña?</a></p>
+      </form>
+    </div>
+    <div class="register-box">
+      <h3>¿No tienes cuenta?</h3>
+      <p>¡Regístrate ahora!</p>
+      <button id="goRegister">Registrarse</button>
+    </div>
+  </div>
+  </div>
+
+  <p id="error" style="color:red"></p>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const form = e.target;
+      const body = {
+        code: form.code.value,
+        password: form.password.value
+      };
+      const res = await fetch('/api/index', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      const data = await res.json();
+      if (data.ok) {
+        if (data.role === 'student') {
+          window.location.href = '/login_seccion.html';
+        } else {
+          window.location.href = '/profesor.html';
+        }
+      } else {
+        document.getElementById('error').textContent = data.error;
+      }
+    });
+        // REDIRECCIONAR AL REGISTRO
+    document.getElementById('goRegister').addEventListener('click', () => {
+      window.location.href = '/register.html'; // 👈 página de registro
+    });
+
+  </script>
+</body>
+</html>

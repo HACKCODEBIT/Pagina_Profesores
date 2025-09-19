@@ -1,0 +1,74 @@
+:root{
+  --accent:#0b5ed7;
+  --bg:#f7f9fc;
+  --card:#fff;
+  --muted:#6c757d;
+}
+/* Estilo general de la barra de navegación */
+.navbar {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+ /* color de fondo */
+  padding: 3px 10%;
+  display: flex;
+  justify-content: center; /* alineación horizontal */
+  gap: 10px; /* espacio entre los enlaces */
+  border-radius: 5px; /* esquinas redondeadas */
+  box-shadow: 0 2px 6px rgba(12, 12, 12, 0.2);
+
+
+}
+
+/* Estilo de los enlaces */
+.navbar a {
+  color: #333; /* color del texto */
+  text-decoration: none; /* quitar subrayado */
+  font-weight: 500;
+  padding: 0px 12px;
+  transition: background-color 0.3s, color 0.3s;
+  border-radius: 10px;
+  
+}
+
+/* Efecto al pasar el mouse */
+.navbar a:hover {
+  background-color: #ffff;
+  color: #333;
+}
+.navbar a.active {
+  background-color: #1abc9c;
+  color: white;
+}
+
+
+*{box-sizing:border-box}
+body{font-family:Inter, system-ui, Arial, sans-serif;margin:0;background:var(--bg);color:#111}
+.top{padding:20px;background:linear-gradient(90deg, #ffffff 0%, #f2f8ff 100%);text-align:center}
+h1{margin:0 0 6px;font-size:20px}
+.lead{margin:0 0 12px;color:var(--muted)}
+#search{width:100%;max-width:720px;padding:12px;border-radius:8px;border:1px solid #d6e3ff}
+main{padding:16px;max-width:900px;margin:0 auto}
+.card{background:var(--card);padding:12px;border-radius:8px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.card h3{margin:0;font-size:16px}
+.meta{color:var(--muted);font-size:13px}
+.btn{padding:8px 12px;border-radius:6px;border:0;background:var(--accent);color:white;cursor:pointer}
+.small{font-size:13px;color:var(--muted)}
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px}
+.modal[aria-hidden="false"]{display:flex;background:rgba(0,0,0,0.4)}
+.modal-content{background:var(--card);padding:18px;border-radius:10px;max-width:720px;width:100%;max-height:90vh;overflow:auto}
+.close{float:right;border:0;background:transparent;font-size:22px;cursor:pointer}
+fieldset{border:0;padding:0;margin:8px 0}
+.stars{display:flex;gap:6px}
+.stars button{border:1px solid #ddd;padding:6px 8px;border-radius:6px;background:white;cursor:pointer}
+
+.primary{margin-top:12px;
+  background:#198754;
+  color:white;border:0;
+  padding:10px 14px;
+  border-radius:8px}
+
+.error{color:#842029;
+  background:#f8d7da;
+  padding:8px;
+  border-radius:6px;
+  margin-top:8px}
+@media(min-width:720px){h1{font-size:24px}}

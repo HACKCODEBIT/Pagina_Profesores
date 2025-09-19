@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Califica Profesores — Feedback constructivo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="direccion" class="top">
+    <nav class="navbar">
+  <a href="login_seccion.html">Inicio</a> |
+  <a href="ranking.html">Ranking</a> |
+  <a href="profesor.html">Mi Perfil</a> |
+  <a href="index.html" onclick="logout()">Cerrar sesión</a>
+</nav>
+    <h1>Califica a tus profesores</h1>
+    <p class="lead">Feedback honesto y respetuoso para mejorar la docencia.</p>
+    <input id="search" type="search" placeholder="Busca por nombre o materia" aria-label="Buscar profesor">
+  </header>
+  <main>
+    <section id="results" aria-live="polite"></section>
+  </main>
+  <!-- Modal simple -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="closeModal" class="close" aria-label="Cerrar">&times;</button>
+      <h2 id="modal-title">Calificar a <span id="profName"></span></h2>
+      <form id="ratingForm">
+        <p class="hint">Selecciona de 1 (bajo) a 5 (alto). Tu comentario es opcional, pero útil.</p>
+        <fieldset>
+          <legend>Dominio del tema</legend>
+          <div class="stars" data-name="knowledge"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Claridad</legend>
+          <div class="stars" data-name="clarity"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Puntualidad</legend>
+          <div class="stars" data-name="punctuality"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Empatía</legend>
+          <div class="stars" data-name="empathy"></div>
+        </fieldset>
+
+        <label for="author">Tu nombre (opcional)</label>
+        <input id="author" name="author" placeholder="Ej. Ana, Juan, o dejar vacío para anonimato">
+
+        <label for="comment">Tu comentario (opcional)</label>
+        <textarea id="comment" name="comment" placeholder="Describe algo constructivo que se pueda mejorar o felicitar"></textarea>
+
+        <div id="error" role="alert" class="error" hidden></div>
+        <button type="submit" class="primary">Publicar calificación</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

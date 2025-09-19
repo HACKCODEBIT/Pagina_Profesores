@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Ranking por Asignatura</title>
+  <link rel="stylesheet" href="ranking.css">
+</head>
+<body>
+  <header class="top">
+  <nav class="navbar">
+  <a href="login_seccion.html">Inicio</a> |
+  <a href="ranking.html">Ranking</a> |
+  <a href="perfil.html">Mi Perfil</a> |
+  <a href="index.html" onclick="logout()">Cerrar sesión</a>
+</nav>
+
+  </header>
+
+  <h1>Ranking de Profesores</h1>
+  <form id="form">
+    <label>Asignatura: <input type="text" id="subject" required></label>
+    <button type="submit">Ver Ranking</button>
+  </form>
+
+  <table border="1" style="margin-top:20px; width:100%">
+    <thead>
+      <tr>
+        <th>Profesor</th>
+        <th>Asignatura</th>
+        <th>Puntaje promedio</th>
+        <th>Total calificaciones</th>
+      </tr>
+    </thead>
+    <tbody id="rankingTable"></tbody>
+  </table>
+
+  <script src="ranking.js"></script>
+    
+  </script>
+</body>
+</html>
